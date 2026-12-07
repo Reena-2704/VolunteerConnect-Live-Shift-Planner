@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Events</h1><div class="cards">{% for e in events %}<article class="card"><h2>{{e.title}}</h2><p>{{e.description}}</p><p>{{e.location}} · {{e.start_date}} to {{e.end_date}}</p><b>{{e.shifts.count}} shifts</b></article>{% empty %}<p>No events created.</p>{% endfor %}</div>{% endblock %}

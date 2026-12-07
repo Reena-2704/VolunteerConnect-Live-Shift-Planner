@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}VolunteerConnect{% endblock %}</title><link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body><nav class="nav"><a class="brand" href="/">VolunteerConnect</a><div class="navlinks">
+{% if user.is_authenticated %}
+<a href="/">My dashboard</a><a href="/events/">Events</a>
+{% if user.is_superuser or user.profile.role == "ADMIN" %}
+<a href="/events/new/">New event</a><a href="/shifts/new/">New shift</a><a href="/announcements/new/">Announcement</a><a href="/audit/">Audit log</a>
+{% elif user.profile.role == "ORGANIZER" %}
+<a href="/events/new/">Create event</a><a href="/shifts/new/">Create shift</a><a href="/announcements/new/">Announcement</a>
+{% endif %}
+<form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Logout</button></form>
+{% else %}<a href="/login/">Login</a><a href="/register/">Register</a>{% endif %}</div></nav>
+<main class="container">{% if messages %}{% for message in messages %}<div class="message {{message.tags}}">{{message}}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}</main><footer>VolunteerConnect · Live Shift Planner</footer>{% block scripts %}{% endblock %}</body></html>
